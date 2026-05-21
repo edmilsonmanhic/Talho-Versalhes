@@ -1,0 +1,790 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <!-- ÍCONE DO SITE / FAVICON -->
+<link rel="icon" type="image/png" href="Logo profile icone.png">
+  <title>Talho Versalhes</title>
+
+  <!-- ================================================= -->
+  <!-- CORREÇÃO GLOBAL DO ERRO: invoke is not defined -->
+  <!-- Alguns ambientes de pré-visualização chamam invoke(). -->
+  <!-- Esta função segura evita ReferenceError sem afetar o site. -->
+  <!-- ================================================= -->
+  <script>
+    window.invoke = window.invoke || function(){ return null; };
+    var invoke = window.invoke;
+  </script>
+
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Montserrat:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+  <style>/* ======================================= */
+/* ESTILO DO LOGOTIPO */
+/* Aqui controla tamanho da logo */
+/* ======================================= */
+
+.logo-img{
+  width:140px;
+  max-width:100%;
+  object-fit:contain;
+  margin-bottom:25px;
+}
+    
+    
+   /* ======================================= */
+/* LOGO NA SECÇÃO ABOUT */
+/* ======================================= */
+
+.about-logo{
+  margin-top:35px;
+}
+
+.about-logo img{
+  width:180px;
+  max-width:100%;
+  object-fit:contain;
+}
+
+/* MOBILE */
+@media(max-width:768px){
+
+  .about-logo{
+    display:flex;
+    justify-content:center;
+  }
+
+  .about-logo img{
+    width:140px;
+  }
+
+} 
+    
+    
+    
+    :root{
+      --red:#9e0b06;
+      --red-dark:#6f160e;
+      --red-light:#b5110b;
+      --bg:#050606;
+      --cream:#f6f1e8;
+      --muted:#c2b8ad;
+      --container:1180px;
+    }
+
+    *{margin:0;padding:0;box-sizing:border-box}
+    html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+    body{background:var(--bg);color:var(--cream);font-family:'Montserrat',Arial,sans-serif;overflow-x:hidden;min-width:320px}
+    img{max-width:100%;display:block}
+    a{text-decoration:none;color:inherit}
+    button{font-family:inherit}
+
+    .top-line{height:3px;background:var(--red)}
+
+    /* ========================= */
+    /* HEADER / TOPO DO SITE */
+    /* ========================= */
+    header{
+      position:absolute;
+      top:0;
+      left:0;
+      width:100%;
+      z-index:20;
+      padding:clamp(16px,3vw,30px) clamp(18px,7vw,9%);
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:18px;
+      color:#eee;
+      font-size:12px;
+      letter-spacing:2px;
+      text-transform:uppercase;
+    }
+    nav{display:flex;align-items:center;gap:clamp(14px,2vw,30px);flex-wrap:wrap}
+    nav a{color:#bfb5aa;white-space:nowrap}
+    nav a.active,nav a:hover{color:var(--red-light)}
+    .right-menu{display:flex;gap:16px;align-items:center;color:#ddd;white-space:nowrap}
+    .socials{display:flex;gap:13px;align-items:center}
+    .socials a{width:32px;height:32px;border:1px solid rgba(255,255,255,.25);border-radius:50%;display:grid;place-items:center;color:#fff;transition:.3s;font-size:13px;flex:0 0 auto}
+    .socials a:hover{background:var(--red-light);border-color:var(--red-light);transform:translateY(-2px)}
+
+    .hero{
+      min-height:900px;
+      position:relative;
+      padding:clamp(150px,17vw,180px) clamp(18px,7vw,9%) 80px;
+      background:radial-gradient(circle at 72% 6%,rgba(139,9,4,.34),transparent 28%),linear-gradient(180deg,#030404 0%,#07100f 58%,#050606 100%);
+    }
+    .hero:before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 25% 45%,rgba(255,255,255,.08),transparent 18%),radial-gradient(circle at 55% 55%,rgba(44,88,78,.35),transparent 28%);opacity:.65;pointer-events:none}
+    .meat-top{position:absolute;right:5%;top:55px;width:min(55%,720px);height:360px;background:url('https://images.unsplash.com/photo-1607623814075-e51df1bdc82f?auto=format&fit=crop&w=1300&q=90') center/cover;border-radius:0 0 0 160px;filter:saturate(1.15) contrast(1.1);box-shadow:0 40px 90px rgba(0,0,0,.65)}
+    .meat-top:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#050606 0%,transparent 25%,rgba(0,0,0,.12) 100%)}
+
+    .hero-content{position:relative;z-index:2;max-width:var(--container);margin:0 auto}
+
+    /* ================================================= */
+    /* LOGOTIPO ATUAL EM FORMATO CIRCULAR */
+    /* Aqui controla tamanho, cor e formato do logo. */
+    /* ================================================= */
+    .stamp{width:120px;height:120px;border:1px solid rgba(255,255,255,.22);border-radius:50%;display:grid;place-items:center;margin-bottom:32px;color:#aaa;font-size:10px;letter-spacing:2px;text-align:center;text-transform:uppercase;background:rgba(0,0,0,.18)}
+    .stamp:before{content:"✦";font-size:28px;color:var(--red-light);display:block}
+
+    /* ================================================= */
+    /* CASO USE IMAGEM COMO LOGOTIPO */
+    /* Troque logo.png pela imagem do seu logotipo. */
+    /* Exemplo: <img src="images/logo.png" class="logo-img"> */
+    /* ================================================= */
+    .logo-img{width:140px;max-width:100%;object-fit:contain;margin-bottom:25px}
+
+    h1{font-family:'Cinzel',serif;font-size:clamp(32px,6vw,48px);letter-spacing:1px;margin-bottom:24px;line-height:1.15}
+    .hero p{max-width:430px;color:var(--muted);font-size:clamp(13px,2.3vw,15px);line-height:1.8}
+    .btn{display:inline-block;margin-top:30px;border:1px solid var(--red-light);border-radius:24px;padding:13px 28px;color:#fff;font-size:11px;letter-spacing:1.5px;text-transform:uppercase;transition:.3s;min-height:44px;text-align:center}
+    .btn:hover{background:var(--red-light)}
+
+    .section-title{text-align:center;font-family:'Cinzel',serif;font-size:clamp(21px,4vw,28px);margin:clamp(75px,10vw,110px) 0 30px;position:relative;z-index:2;line-height:1.3}
+    .section-title span{color:#9b938b;font-size:20px}
+    .carousel-tools{position:relative;z-index:3;max-width:920px;margin:0 auto 20px;display:flex;justify-content:center;gap:12px;flex-wrap:wrap}
+    .tool-btn{border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.04);color:#fff;border-radius:24px;padding:12px 18px;font-size:11px;letter-spacing:1px;text-transform:uppercase;cursor:pointer;transition:.3s;min-height:44px}
+    .tool-btn:hover{background:var(--red-light);border-color:var(--red-light)}
+    .carousel-wrap{max-width:960px;margin:0 auto;position:relative;z-index:2;display:flex;align-items:center;gap:18px}
+    .carousel{display:flex;gap:22px;overflow-x:auto;scroll-behavior:smooth;padding:18px 5px 38px;scrollbar-width:none;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch}
+    .carousel::-webkit-scrollbar{display:none}
+    .card{background:#0d0e0e;border:1px solid rgba(255,255,255,.08);overflow:hidden;box-shadow:0 20px 45px rgba(0,0,0,.55);min-width:185px;transition:.35s;scroll-snap-align:center;border-radius:2px}
+    .card.big{min-width:250px;transform:scale(1.04)}
+    .card:hover{transform:translateY(-8px) scale(1.02)}
+    .card.big:hover{transform:translateY(-8px) scale(1.06)}
+    .card img{width:100%;height:155px;object-fit:cover;filter:saturate(1.15)}
+    .card.big img{height:210px}
+    .card .info{background:var(--red);padding:15px 13px 18px;min-height:82px}
+    .card h3{font-family:'Cinzel',serif;font-size:15px;margin-bottom:7px}
+    .card p{font-size:10px;color:#f0d6d2;line-height:1.5}
+    .arrow{min-width:44px;height:44px;border-radius:50%;border:1px solid var(--red-light);background:rgba(0,0,0,.25);color:#fff;cursor:pointer;font-size:20px;transition:.3s;display:grid;place-items:center}
+    .arrow:hover{background:var(--red-light)}
+
+    .order{min-height:520px;position:relative;padding:130px clamp(18px,7vw,9%) 90px;display:flex;justify-content:flex-end;align-items:center;max-width:1500px;margin:0 auto}
+    .meat-left{position:absolute;left:-70px;top:30px;width:43%;height:360px;background:url('https://images.unsplash.com/photo-1588168333986-5078d3ae3976?auto=format&fit=crop&w=1000&q=90') center/cover;border-radius:0 160px 160px 0;box-shadow:0 35px 80px rgba(0,0,0,.7)}
+    .order-box{width:min(430px,100%);text-align:center;position:relative;z-index:2}
+    .order-box h2{font-family:'Cinzel',serif;font-size:clamp(22px,4vw,28px);margin-bottom:18px;line-height:1.3}
+    .order-box p{font-size:13px;line-height:1.8;color:#c5bdb5;margin-bottom:34px}
+    .steps{display:flex;justify-content:center;gap:28px;margin-bottom:25px;flex-wrap:wrap}
+    .step{font-size:11px;color:#ddd;text-align:center;min-width:92px}
+    .icon{font-size:31px;margin-bottom:10px;display:block}
+
+    .about-contact{display:grid;grid-template-columns:1.65fr 1fr;background:var(--red);margin-top:60px}
+    .about{padding:clamp(55px,8vw,85px) clamp(22px,8vw,12%) clamp(55px,8vw,80px)}
+    .about h2{font-family:'Cinzel',serif;font-size:clamp(24px,4vw,30px);margin-bottom:28px;line-height:1.25}
+    .about h4{font-size:11px;text-transform:uppercase;color:#ffe5df;margin-bottom:18px;letter-spacing:1.4px}
+    .about p{max-width:520px;font-size:13px;line-height:1.9;color:#f5d8d3}
+    .contact{background:var(--red-dark);padding:clamp(55px,7vw,78px) clamp(22px,7vw,12%)}
+    .contact h3{font-family:'Cinzel',serif;font-size:clamp(20px,3.6vw,24px);margin:22px 0 10px}
+    .contact p,.contact a{font-size:13px;color:#f5d8d3;line-height:1.9;display:inline-block;word-break:break-word}
+    .contact a:hover{text-decoration:underline;color:#fff}
+    .bottom-socials{display:flex;gap:12px;margin-top:18px;flex-wrap:wrap}
+
+    .bottom-img{height:320px;background:url('https://images.unsplash.com/photo-1602470520998-f4a52199a3d6?auto=format&fit=crop&w=1400&q=90') center/cover;position:relative}
+    .bottom-img:before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(5,6,6,.25),#050606)}
+    footer{text-align:center;padding:28px 18px;color:#777;font-size:11px;background:#040404}
+
+    /* ================================================= */
+    /* SECÇÃO HALAL */
+    /* ================================================= */
+    .halal-section{
+      padding:90px 7% 40px;
+      background:#070808;
+    }
+
+    .halal-grid{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+      gap:22px;
+      margin-top:45px;
+    }
+
+    .halal-card{
+      background:#111;
+      border:1px solid rgba(255,255,255,.08);
+      padding:35px 20px;
+      text-align:center;
+      border-radius:14px;
+      transition:.35s;
+    }
+
+    .halal-card:hover{
+      transform:translateY(-8px);
+      border-color:var(--red-light);
+      box-shadow:0 15px 35px rgba(0,0,0,.45);
+    }
+
+    .halal-icon{
+      font-size:52px;
+      margin-bottom:18px;
+    }
+
+    .halal-card h3{
+      font-family:'Cinzel',serif;
+      margin-bottom:10px;
+      font-size:20px;
+    }
+
+    .halal-card p{
+      color:#c8bfb5;
+      font-size:13px;
+      line-height:1.7;
+    }
+
+    /* ================================================= */
+    /* FEEDBACKS */
+    /* ================================================= */
+    .feedback-section{
+      padding:70px 7% 90px;
+      background:linear-gradient(180deg,#070808,#0c0c0c);
+    }
+
+    .feedback-grid{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+      gap:25px;
+      margin-top:45px;
+    }
+
+    .feedback-card{
+      background:#131313;
+      border:1px solid rgba(255,255,255,.08);
+      padding:30px;
+      border-radius:18px;
+      transition:.35s;
+    }
+
+    .feedback-card:hover{
+      transform:translateY(-8px);
+      border-color:var(--red-light);
+    }
+
+    .stars{
+      color:#ffcc44;
+      font-size:20px;
+      margin-bottom:18px;
+      letter-spacing:3px;
+    }
+
+    .feedback-card p{
+      color:#ddd;
+      line-height:1.9;
+      font-size:14px;
+      margin-bottom:18px;
+    }
+
+    .feedback-card h4{
+      color:#b9ada3;
+      font-size:12px;
+      letter-spacing:1px;
+      text-transform:uppercase;
+    }
+
+    /* ================================================= */
+    /* ANIMAÇÃO DE ENTRADA AO SCROLL */
+    /* Coloque a classe scroll-reveal em qualquer elemento */
+    /* que você quer animar quando aparecer na tela. */
+    /* Exemplo: class="card scroll-reveal" */
+    /* ================================================= */
+    .scroll-reveal{
+      opacity:0;
+      transform:translateY(45px);
+      filter:blur(6px);
+      transition:opacity .85s ease, transform .85s ease, filter .85s ease;
+      will-change:opacity, transform, filter;
+    }
+
+    .scroll-reveal.show{
+      opacity:1;
+      transform:translateY(0);
+      filter:blur(0);
+    }
+
+    /* Entrada pela esquerda */
+    .scroll-left{
+      transform:translateX(-55px);
+    }
+
+    /* Entrada pela direita */
+    .scroll-right{
+      transform:translateX(55px);
+    }
+
+    .scroll-left.show,
+    .scroll-right.show{
+      transform:translateX(0);
+    }
+
+    /* Atrasos para criar efeito em sequência */
+    .delay-1{transition-delay:.12s}
+    .delay-2{transition-delay:.24s}
+    .delay-3{transition-delay:.36s}
+    .delay-4{transition-delay:.48s}
+
+    @media(prefers-reduced-motion:reduce){
+      .scroll-reveal,
+      .scroll-left,
+      .scroll-right{
+        opacity:1;
+        transform:none;
+        filter:none;
+        transition:none;
+      }
+    }
+
+    @media(max-width:1024px){
+      header{align-items:flex-start;flex-wrap:wrap}
+      nav{order:2;width:100%;justify-content:center;margin-top:4px}
+      .right-menu{order:1;width:100%;justify-content:space-between}
+      .hero{min-height:auto;padding-top:190px;padding-bottom:70px}
+      .meat-top{width:68%;height:310px;opacity:.74;border-radius:0 0 0 110px}
+      .hero-content{max-width:760px}
+      .order{justify-content:center;padding-top:420px;padding-bottom:70px}
+      .meat-left{left:0;width:100%;height:340px;border-radius:0 0 120px 0;opacity:.85}
+      .about-contact{grid-template-columns:1fr}
+    }
+
+    /* ================================================= */
+    /* RESPONSIVIDADE PARA TABLETS E CELULARES */
+    /* Tudo abaixo daqui controla visual mobile. */
+    /* ================================================= */
+    @media(max-width:768px){
+      header{padding:16px 18px;letter-spacing:1.2px;font-size:10px;background:linear-gradient(180deg,rgba(0,0,0,.85),rgba(0,0,0,.25),transparent)}
+      nav{gap:10px;justify-content:flex-start;overflow-x:auto;flex-wrap:nowrap;padding-bottom:6px;scrollbar-width:none}
+      nav::-webkit-scrollbar{display:none}
+      nav a{padding:8px 0}
+      .right-menu{align-items:center;gap:10px}
+      .right-menu span{font-size:10px;max-width:170px;white-space:normal;line-height:1.4}
+      .socials{gap:8px}
+      .socials a{width:34px;height:34px;font-size:13px}
+      .hero{padding:175px 18px 58px;background:radial-gradient(circle at 72% 10%,rgba(139,9,4,.35),transparent 35%),linear-gradient(180deg,#030404 0%,#07100f 55%,#050606 100%)}
+      .meat-top{right:-15%;top:100px;width:95%;height:250px;opacity:.55;border-radius:0 0 0 90px}
+      .stamp{width:92px;height:92px;font-size:8px;margin-bottom:22px}
+      .stamp:before{font-size:22px}
+      .hero p{max-width:92%;font-size:13px}
+      .btn{width:fit-content;max-width:100%;text-align:center;padding:13px 22px}
+      .section-title{margin-top:70px;padding:0 8px}
+      .carousel-tools{justify-content:flex-start;overflow-x:auto;flex-wrap:nowrap;padding:0 0 8px;scrollbar-width:none}
+      .carousel-tools::-webkit-scrollbar{display:none}
+      .tool-btn{flex:0 0 auto;font-size:10px;padding:11px 14px}
+      .carousel-wrap{display:block;margin-left:-18px;margin-right:-18px;padding:0 18px}
+      .arrow{display:none}
+      .carousel{gap:16px;padding:14px 0 34px;scroll-padding-left:18px}
+      .card{min-width:74vw;max-width:74vw;border-radius:4px}
+      .card.big{min-width:84vw;max-width:84vw;transform:none}
+      .card:hover,.card.big:hover{transform:none}
+      .card img{height:205px}
+      .card.big img{height:245px}
+      .card .info{min-height:92px;padding:16px}
+      .card h3{font-size:17px}
+      .card p{font-size:12px}
+      .order{padding:350px 18px 62px;min-height:auto}
+      .meat-left{height:290px;border-radius:0 0 90px 0}
+      .order-box{text-align:left;background:rgba(0,0,0,.18);padding:22px 18px;border:1px solid rgba(255,255,255,.05)}
+      .steps{justify-content:flex-start;gap:14px}
+      .step{min-width:calc(33.333% - 10px);font-size:10px}
+      .icon{font-size:27px}
+      .about-contact{margin-top:20px}
+      .about,.contact{padding:48px 22px}
+      .contact p,.contact a,.about p{font-size:13px}
+      .bottom-img{height:240px}
+      footer{padding-bottom:calc(28px + env(safe-area-inset-bottom))}
+    }
+
+    @media(max-width:480px){
+      /* ================================================= */
+      /* CELULARES NORMAIS */
+      /* Aqui ajusta menu, logo, título, cards e secções */
+      /* ================================================= */
+      header{
+        position:absolute;
+        padding:14px 14px;
+        display:flex;
+        flex-direction:column;
+        align-items:flex-start;
+        gap:10px;
+      }
+      .right-menu span{display:none}
+      .right-menu{width:100%;justify-content:flex-start}
+      nav{
+        width:100%;
+        display:flex;
+        justify-content:flex-start;
+        gap:16px;
+        font-size:10px;
+        overflow-x:auto;
+        white-space:nowrap;
+        padding-bottom:6px;
+      }
+      .socials a{width:34px;height:34px}
+      .hero{
+        padding:175px 14px 52px;
+        min-height:auto;
+      }
+      .meat-top{
+        top:110px;
+        width:115%;
+        height:215px;
+        right:-38%;
+        opacity:.42;
+      }
+      .stamp{width:84px;height:84px;margin-bottom:18px}
+      .logo-img{width:110px;margin-bottom:18px}
+      h1{font-size:30px;max-width:280px}
+      .hero p{max-width:100%;font-size:12.5px}
+      .section-title{font-size:20px;margin-top:60px}
+      .carousel-tools{
+        display:flex;
+        justify-content:flex-start;
+        overflow-x:auto;
+        flex-wrap:nowrap;
+        gap:10px;
+      }
+      .tool-btn{font-size:9.5px;padding:10px 12px;white-space:nowrap}
+      .card{min-width:82vw;max-width:82vw}
+      .card.big{min-width:90vw;max-width:90vw}
+      .card img{height:190px}
+      .card.big img{height:225px}
+      .order{padding:315px 14px 54px;min-height:auto}
+      .meat-left{height:260px;width:100%;left:0}
+      .order-box{padding:20px 14px;width:100%}
+      .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;width:100%}
+      .step{min-width:0;font-size:9.5px}
+      .about,.contact{padding:42px 18px}
+      .bottom-socials .socials a,.bottom-socials a{width:36px;height:36px}
+    }
+
+    @media(max-width:360px){
+      h1{font-size:27px}
+      .hero{padding-top:150px}
+      .card{min-width:86vw;max-width:86vw}
+      .card.big{min-width:92vw;max-width:92vw}
+      .card img{height:175px}
+      .card.big img{height:205px}
+      .steps{grid-template-columns:1fr;gap:16px}
+      .step{text-align:left;display:flex;align-items:center;gap:10px}
+      .icon{margin:0;font-size:24px}
+    }
+  </style>
+</head>
+<body>
+  <div class="top-line"></div>
+
+  <!-- ========================= -->
+  <!-- HEADER / TOPO DO SITE -->
+  <!-- ========================= -->
+  <header class="scroll-reveal">
+    <nav aria-label="Menu principal">
+      <a href="#" class="active">Home</a>
+      <a href="#produtos">Produtos</a>
+      <a href="#encomenda">Encomenda</a>
+      <a href="#contacto">Contacto</a>
+    </nav>
+    <div class="right-menu">
+      <span>Talho Versalhes</span>
+      <div class="socials" aria-label="Redes sociais no topo">
+        <a href="https://www.facebook.com/profile.php?id=61589894438456&mibextid=wwXIfr&mibextid=wwXIfr"><i class="fab fa-facebook-f"></i></a>
+        <a href="https://www.instagram.com/talho_versalhes?igsh=MW55Z3Z2b3UyNW4xcw=="><i class="fab fa-instagram"></i></a>
+        <a href="https://www.tiktok.com/@talho_versalhes87777?_r=1&_d=f379j6e50im32g&sec_uid=MS4wLjABAAAAadt_medK7Wfvjwe6qCzIOaM7Vg_yE7jtAbfmEiUyu0O-MDJHcmthzeBBNqWaqZB4&share_author_id=7291619122486952966&sharer_language=pt&source=h5_m&u_code=e24ilmf7f1l5k9&item_author_type=2&utm_source=copy&tt_from=copy&enable_checksum=1&utm_medium=ios&share_link_id=C741131C-FF3D-442D-86FC-C37081FAC133&user_id=7104934831461368834&sec_user_id=MS4wLjABAAAArR8BOFj1m4K0XPY8GN8uhLkc62NQ5S1Xlp40G2qZbJq8kei6_zt-Vx4q7jQB7tf1&social_share_type=5&ug_btm=b6880,b5836&utm_campaign=client_share&share_app_id=1233" target="_blank" rel="noopener noreferrer" aria-label="TikTok"><i class="fab fa-tiktok"></i></a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="meat-top" aria-hidden="true"></div>
+      <div class="hero-content">
+        <!-- ================================================= -->
+        <!-- LOGOTIPO DO TALHO -->
+        <!-- Para trocar o logotipo atual por uma imagem: -->
+        <!-- 1 - Apague ou comente a div class="stamp" abaixo. -->
+        <!-- 2 - Cole uma tag img conforme o exemplo. -->
+        <!-- Exemplo: <img src="images/logo.png" class="logo-img" alt="Logo Talho Versalhes"> -->
+        <!-- ================================================= -->
+        <img src="Logo profile.png" class="logo-img scroll-reveal delay-1" alt="Logo">
+
+        <h1 class="scroll-reveal delay-2">TALHO VERSALHES</h1>
+        <p class="scroll-reveal delay-3">Carne fresca, cortes seleccionados e atendimento profissional para famílias, restaurantes e eventos. Qualidade, higiene e sabor em cada peça.</p>
+        <a href="#produtos" class="btn scroll-reveal delay-4">Ver Produtos</a>
+
+        <h2 class="section-title scroll-reveal" id="produtos">FAVORITOS DOS CLIENTES <span>⌄</span></h2>
+        <div class="carousel-tools scroll-reveal delay-1">
+          <button class="tool-btn" type="button" data-carousel-action="prev">Anterior</button>
+          <button class="tool-btn" type="button" data-carousel-action="resize">Aumentar / Diminuir Cards</button>
+          <button class="tool-btn" type="button" data-carousel-action="next">Próximo</button>
+        </div>
+
+        <div class="carousel-wrap">
+          <button class="arrow" type="button" data-carousel-action="prev" aria-label="Produto anterior">‹</button>
+          <div class="carousel" id="productCarousel" tabindex="0" aria-label="Carousel de produtos favoritos">
+            <article class="card scroll-reveal">
+              <img src="https://images.unsplash.com/photo-1603048297172-c92544798d5a?auto=format&fit=crop&w=600&q=90" alt="Carne bovina">
+              <div class="info"><h3>VACA</h3><p>Cortes frescos e seleccionados.</p></div>
+            </article>
+            <article class="card scroll-reveal">
+              <img src="https://images.unsplash.com/photo-1587593810167-a84920ea0781?auto=format&fit=crop&w=600&q=90" alt="Frango">
+              <div class="info"><h3>FRANGO</h3><p>Ideal para refeições diárias.</p></div>
+            </article>
+            <article class="card scroll-reveal">
+              <img src="https://images.unsplash.com/photo-1602470520998-f4a52199a3d6?auto=format&fit=crop&w=600&q=90" alt="Cabrito">
+              <div class="info"><h3>CABRITO</h3><p>Sabor tradicional e premium.</p></div>
+            </article>
+            <article class="card scroll-reveal">
+              <img src="https://images.unsplash.com/photo-1615937657715-bc7b4b7962c1?auto=format&fit=crop&w=600&q=90" alt="Enchidos">
+              <div class="info"><h3>ENCHIDOS</h3><p>Produtos variados para grelhados.</p></div>
+            </article>
+            <article class="card scroll-reveal">
+              <img src="https://images.unsplash.com/photo-1607623814075-e51df1bdc82f?auto=format&fit=crop&w=600&q=90" alt="Costeleta">
+              <div class="info"><h3>COSTELETA</h3><p>Para grelhados e refeições especiais.</p></div>
+            </article>
+            <article class="card scroll-reveal">
+              <img src="https://images.unsplash.com/photo-1588168333986-5078d3ae3976?auto=format&fit=crop&w=600&q=90" alt="Bife">
+              <div class="info"><h3>BIFE</h3><p>Corte macio e de qualidade.</p></div>
+            </article>
+          </div>
+          <button class="arrow" type="button" data-carousel-action="next" aria-label="Próximo produto">›</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="order scroll-reveal" id="encomenda">
+      <div class="meat-left" aria-hidden="true"></div>
+      <div class="order-box scroll-reveal scroll-right">
+        <h2>FAZER ENCOMENDA <span>⌄</span></h2>
+        <p>Faça o seu pedido com antecedência e escolha a melhor forma de receber os seus produtos frescos.</p>
+        <div class="steps">
+          <div class="step"><span class="icon">🥩</span>Escolha o corte</div>
+          <div class="step"><span class="icon">💳</span>Pague</div>
+          <div class="step"><span class="icon">📦</span>Levante ou receba</div>
+        </div>
+        <a href="https://wa.me/258847772221" target="_blank" rel="noopener noreferrer" class="btn">Encomendar no WhatsApp</a>
+      </div>
+    </section>
+
+    <!-- ================================================= -->
+    <!-- ÍCONES DAS CARNES E PRODUTOS HALAL -->
+    <!-- ================================================= -->
+    <section class="halal-section scroll-reveal">
+      <h2 class="section-title scroll-reveal">NOSSOS PRODUTOS HALAL</h2>
+
+      <div class="halal-grid">
+        <div class="halal-card scroll-reveal delay-1">
+          <div class="halal-icon">🐄</div>
+          <h3>Gado Bovino</h3>
+          <p>Cortes frescos e selecionados.</p>
+        </div>
+
+        <div class="halal-card scroll-reveal delay-2">
+          <div class="halal-icon">🐐</div>
+          <h3>Cabra</h3>
+          <p>Carne halal de qualidade premium.</p>
+        </div>
+
+        <div class="halal-card scroll-reveal delay-3">
+          <div class="halal-icon">🐓</div>
+          <h3>Aves</h3>
+          <p>Frango e aves frescas diariamente.</p>
+        </div>
+
+        <div class="halal-card scroll-reveal delay-4">
+          <div class="halal-icon">🌭</div>
+          <h3>Charcutaria</h3>
+          <p>Produtos preparados e embalados.</p>
+        </div>
+
+        <div class="halal-card scroll-reveal delay-1">
+          <div class="halal-icon">🧂</div>
+          <h3>Temperos</h3>
+          <p>Especiarias e temperos especiais.</p>
+        </div>
+
+        <div class="halal-card scroll-reveal delay-2">
+          <div class="halal-icon">☪️</div>
+          <h3>100% Halal</h3>
+          <p>Produtos preparados segundo normas halal.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================= -->
+    <!-- FEEDBACKS DOS CLIENTES -->
+    <!-- ================================================= -->
+    <section class="feedback-section scroll-reveal">
+      <h2 class="section-title">FEEDBACK DOS CLIENTES</h2>
+
+      <div class="feedback-grid">
+        <div class="feedback-card scroll-reveal delay-1">
+          <div class="stars">★★★★★</div>
+          <p>Filé de boa qualidade e outras carnes, além de samosas e outros pratos prontos. Atendimento sempre excelente.</p>
+          <h4>— Erik Van Malderen</h4>
+        </div>
+
+        <div class="feedback-card scroll-reveal delay-2">
+          <div class="stars">★★★★★</div>
+          <p>“Um açougue limpo e bem organizado, com carne fresca de boi, carneiro e cordeiro, além de frango congelado. Eles também vendem peixe e camarão congelados. Não deixe de conferir a variedade de linguiças, frios e molhos. Os preços são razoáveis ​​e os funcionários são muito simpáticos. Eles também aceitam encomendas por telefone e podem deixar sua encomenda pronta para retirada, caso você esteja com pressa.”</p>
+          <h4>— george cruz</h4>
+        </div>
+
+        <div class="feedback-card scroll-reveal delay-3">
+          <div class="stars">★★★★★</div>
+          <p>Bom hambúrguer,carnes de primeira</p>
+          <h4>— Edevaldo Ernesto Muianga</h4>
+        </div>
+      </div>
+    </section>
+
+    <section class="about-contact" id="contacto">
+      <div class="about scroll-reveal scroll-left">
+        <h2>TALHO VERSALHES</h2>
+        <h4>Qualidade no atendimento</h4>
+        <p>O Talho Versalhes oferece carnes frescas, bem conservadas e preparadas com cuidado. Trabalhamos com cortes para o dia-a-dia, churrascos, restaurantes e encomendas especiais.</p>
+      
+
+  <!-- LOGOTIPO ABAIXO DO TEXTO -->
+  <div class="about-logo">
+    <img src="HALAL.png" alt="Logo Talho Versalhes">
+  </div>
+    
+    </div>
+      <div class="contact scroll-reveal scroll-right">
+        <h3>Contacto</h3>
+        <p>
+          <a href="tel:+258847772221"><i class="fa-solid fa-phone"></i> +258 84 777 2221</a><br>
+          <a href="mailto:geral.talhoversalhes@gmail.com"><i class="fa-solid fa-envelope"></i> geral.talhoversalhes@gmail.com</a><br>
+          <a href="https://wa.me/258847772221" target="_blank" rel="noopener noreferrer"><i class="fab fa-whatsapp"></i> WhatsApp</a>
+        </p>
+        <h3>Endereço</h3>
+        <p><a href="https://maps.app.goo.gl/aawL6ewtQhrkqrS86" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-location-dot"></i> Av. 24 de Julho, paragem Versalhes, Maputo.</a></p>
+        <h3>Redes Sociais</h3>
+        <div class="socials bottom-socials" aria-label="Redes sociais no rodapé">
+          <a href="https://www.facebook.com/profile.php?id=61589894438456&mibextid=wwXIfr&mibextid=wwXIfr"><i class="fab fa-facebook-f"></i></a>
+          <a href="https://www.instagram.com/talho_versalhes?igsh=MW55Z3Z2b3UyNW4xcw==" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+          <a href="https://www.tiktok.com/@talho_versalhes87777?_r=1&_d=f379j6e50im32g&sec_uid=MS4wLjABAAAAadt_medK7Wfvjwe6qCzIOaM7Vg_yE7jtAbfmEiUyu0O-MDJHcmthzeBBNqWaqZB4&share_author_id=7291619122486952966&sharer_language=pt&source=h5_m&u_code=e24ilmf7f1l5k9&item_author_type=2&utm_source=copy&tt_from=copy&enable_checksum=1&utm_medium=ios&share_link_id=C741131C-FF3D-442D-86FC-C37081FAC133&user_id=7104934831461368834&sec_user_id=MS4wLjABAAAArR8BOFj1m4K0XPY8GN8uhLkc62NQ5S1Xlp40G2qZbJq8kei6_zt-Vx4q7jQB7tf1&social_share_type=5&ug_btm=b6880,b5836&utm_campaign=client_share&share_app_id=1233" target="_blank" rel="noopener noreferrer" aria-label="TikTok"><i class="fab fa-tiktok"></i></a>
+        </div>
+        <h3>Horário</h3>
+        <p>Segunda a Sexta-feira: 08h00 – 18h00<br>Sabádo: 07h30 – 16h00</p>
+      </div>
+    </section>
+
+    <div class="bottom-img scroll-reveal" aria-hidden="true"></div>
+  </main>
+
+  <footer>© 2026 Talho Versalhes. Todos os direitos reservados.</footer>
+
+  <script>
+    (function(){
+      'use strict';
+
+      window.invoke = window.invoke || function(){ return null; };
+
+      function getCarousel(){
+        return document.getElementById('productCarousel');
+      }
+
+      function getScrollAmount(){
+        const carousel = getCarousel();
+        const card = carousel ? carousel.querySelector('.card') : null;
+        return card ? card.getBoundingClientRect().width + 18 : 260;
+      }
+
+      function scrollCarousel(direction){
+        const carousel = getCarousel();
+        if(!carousel) return;
+        carousel.scrollBy({left: direction * getScrollAmount(), behavior: 'smooth'});
+      }
+
+      function toggleCardsSize(){
+        document.querySelectorAll('.card').forEach(function(card){
+          card.classList.toggle('big');
+        });
+      }
+
+      function bindCarouselButtons(){
+        document.querySelectorAll('[data-carousel-action]').forEach(function(button){
+          button.addEventListener('click', function(){
+            const action = button.getAttribute('data-carousel-action');
+            if(action === 'prev') scrollCarousel(-1);
+            if(action === 'next') scrollCarousel(1);
+            if(action === 'resize') toggleCardsSize();
+          });
+        });
+      }
+
+      function enableKeyboardCarousel(){
+        const carousel = getCarousel();
+        if(!carousel) return;
+        carousel.addEventListener('keydown', function(event){
+          if(event.key === 'ArrowLeft') scrollCarousel(-1);
+          if(event.key === 'ArrowRight') scrollCarousel(1);
+        });
+      }
+
+      /* ================================================= */
+      /* FUNÇÃO DA ANIMAÇÃO AO SCROLL */
+      /* Observa os elementos com .scroll-reveal */
+      /* e adiciona .show quando entram na tela. */
+      /* ================================================= */
+      function enableScrollReveal(){
+        const elements = document.querySelectorAll('.scroll-reveal');
+
+        if(!('IntersectionObserver' in window)){
+          elements.forEach(function(element){
+            element.classList.add('show');
+          });
+          return;
+        }
+
+        const observer = new IntersectionObserver(function(entries){
+          entries.forEach(function(entry){
+            if(entry.isIntersecting){
+              entry.target.classList.add('show');
+              observer.unobserve(entry.target);
+            }
+          });
+        },{
+          threshold:0.15,
+          rootMargin:'0px 0px -40px 0px'
+        });
+
+        elements.forEach(function(element){
+          observer.observe(element);
+        });
+      }
+
+      function runTests(){
+        const carousel = getCarousel();
+        const cards = document.querySelectorAll('.card');
+        const navSocials = document.querySelectorAll('header .socials a');
+        const footerSocials = document.querySelectorAll('.bottom-socials a');
+        const clickableContacts = document.querySelectorAll('a[href^="tel:"], a[href^="mailto:"], a[href*="google.com/maps"], a[href*="wa.me"]');
+        const viewport = document.querySelector('meta[name="viewport"]');
+        const hero = document.querySelector('.hero');
+        const nav = document.querySelector('nav');
+        const logoCommentTarget = document.querySelector('.stamp, .logo-img');
+        const animatedElements = document.querySelectorAll('.scroll-reveal');
+
+        console.assert(Boolean(viewport), 'Teste: deve existir meta viewport para responsividade.');
+        console.assert(Boolean(carousel), 'Teste: o carousel deve existir.');
+        console.assert(cards.length >= 6, 'Teste: o carousel deve ter pelo menos 6 cards.');
+        console.assert(navSocials.length === 3, 'Teste: a navbar deve ter Facebook, Instagram e TikTok.');
+        console.assert(footerSocials.length === 3, 'Teste: o rodapé deve ter Facebook, Instagram e TikTok.');
+        console.assert(clickableContacts.length >= 4, 'Teste: telefone, email, WhatsApp e endereço devem ser clicáveis.');
+        console.assert(typeof window.invoke === 'function', 'Teste: invoke deve existir como função segura para evitar ReferenceError.');
+        console.assert(typeof invoke === 'function', 'Teste: invoke também deve existir no escopo global.');
+        console.assert(Boolean(hero), 'Teste: a secção principal deve existir.');
+        console.assert(Boolean(nav), 'Teste: a navegação deve existir.');
+        console.assert(Boolean(logoCommentTarget), 'Teste: deve existir uma área de logotipo editável.');
+        console.assert(animatedElements.length >= 8, 'Teste: deve haver elementos com animação de entrada ao scroll.');
+        console.assert(document.body.scrollWidth <= window.innerWidth + 2, 'Teste: a página não deve criar scroll horizontal no telemóvel.');
+      }
+
+      document.addEventListener('DOMContentLoaded', function(){
+        bindCarouselButtons();
+        enableKeyboardCarousel();
+        enableScrollReveal();
+        runTests();
+      });
+    })();
+  </script>
+</body>
+</html>
